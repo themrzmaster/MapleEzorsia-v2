@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "AddyLocations.h"
 #include "codecaves.h"
+#include "Cosmetics.h"
 
 int Client::m_nGameHeight = 720;
 int Client::m_nGameWidth = 1280;
@@ -64,6 +65,8 @@ void Client::UpdateGameStartup() {
 	Memory::WriteByte(0x00826F92, 0x00); // instant maker crafting
 
 	Memory::WriteByte(0x009516C2 + 1, 0x89); //star & arrow no-whack mod
+
+	Cosmetics::ApplyEdits();
 }
 
 void Client::UpdateResolution() {
